@@ -1,12 +1,139 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Five Pillars Challenge</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Five Pillars Challenge</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a0a; color: #f0ece4; font-family: Georgia, serif; min-height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+const PILLARS = [
+  {
+    pillar: 1, name: "LOYALTY", icon: "⚔️", color: "#C8A84B",
+    definition: "Loyalty is the unwavering commitment to the people, values, and mission you have chosen. It is not blind obedience — it is conscious, deliberate allegiance. A loyal man does not abandon ship when things get hard. He shows up. Every time.",
+    quote: "The strength of a man is measured by what he remains loyal to when no one is watching.",
+    challenge: { title: "The Loyalty Audit", instruction: "Write down 3 relationships or commitments in your life where you have been showing up at less than 100%. For each one, write one specific action you will take THIS WEEK to recommit. Then reach out to one person who has always been loyal to you and tell them what their loyalty has meant to you.", reflection: "Who have you been loyal to when it cost you something? That's where your character lives." }
+  },
+  {
+    pillar: 2, name: "HONOR", icon: "🛡️", color: "#B5451B",
+    definition: "Honor is how you behave when the outcome doesn't benefit you. It's the code you live by when no one is grading you. An honorable man keeps his word not because he has to — but because breaking it would break something inside him.",
+    quote: "Honor is not a reward. It's a standard. You either live by it or you don't.",
+    challenge: { title: "The Honor Code", instruction: "Write your personal code of honor — 5 non-negotiable rules you live by as a man. Be specific and ruthless. Not 'be kind' — but 'I do not speak poorly of others behind their back.' Then identify one moment in the past 30 days where you violated your own code. Write what you will do differently.", reflection: "A man without a code is just reacting. A man with a code is leading." }
+  },
+  {
+    pillar: 3, name: "RESPECT", icon: "🤝", color: "#2E6B4F",
+    definition: "Respect begins with self-respect. You cannot give what you don't have. Respect is earned through consistency, delivered through presence, and demonstrated by how you treat people who can do nothing for you.",
+    quote: "Respect is the currency of integrity. Spend it wisely and it multiplies.",
+    challenge: { title: "The Respect Mirror", instruction: "Write 5 ways you have NOT been respecting yourself — your body, your time, your word, your potential. Choose ONE and commit to a 30-pillar change starting today. Then show genuine respect to someone who rarely receives it.", reflection: "How you treat others when you have power over them reveals everything." }
+  },
+  {
+    pillar: 4, name: "DISCIPLINE", icon: "🔥", color: "#1A3A5C",
+    definition: "Discipline is freedom in disguise. Every man who lacks discipline believes he is free — and is actually a slave to his moods, impulses, and comfort. Discipline is the bridge between who you are and who you are capable of becoming.",
+    quote: "Discipline is choosing between what you want now and what you want most.",
+    challenge: { title: "The Hard Yes", instruction: "Today you will do one thing you have been avoiding. Not tomorrow. Today. It can be a difficult conversation, a workout, cleaning out a space that represents stagnation, making a call you've been dreading. Do it before noon. Then establish ONE daily discipline you will do every single pillar for the next 30 pillars.", reflection: "Every time you do what you said you would do, you become more of who you want to be." }
+  },
+  {
+    pillar: 5, name: "LEADERSHIP", icon: "👑", color: "#6B2D8B",
+    definition: "Leadership is not a title. It's a decision — made daily, in small moments, with no applause. The men in your world are watching how you handle pressure, how you treat your family, how you respond to failure.",
+    quote: "The greatest leader is not the one who does the most. It's the one who makes others believe they can.",
+    challenge: { title: "The Leadership Letter", instruction: "Write a letter to the most important person you lead — your child, partner, team, or someone who looks up to you. Tell them your vision for the next year. Tell them what you are committed to becoming. Tell them what they can count on from you.", reflection: "Leadership is a gift you give to the future. Start giving it now." }
+  }
+];
+
+function App() {
+  const [screen, setScreen] = React.useState("intro");
+  const [active, setActive] = React.useState(0);
+  const [completed, setCompleted] = React.useState({});
+  const [notes, setNotes] = React.useState({});
+  const p = PILLARS[active];
+  const doneCount = Object.keys(completed).length;
+
+  const go = (i) => setActive(i);
+
+  if (screen === "intro") return (
+    <div style={{maxWidth:700,margin:"0 auto",padding:"80px 24px",textAlign:"center"}}>
+      <div style={{fontFamily:"monospace",fontSize:11,letterSpacing:"0.3em",color:"#C8A84B",border:"1px solid #C8A84B",padding:"6px 16px",display:"inline-block",marginBottom:32}}>5-PILLAR CHALLENGE</div>
+      <h1 style={{fontSize:"clamp(52px,12vw,96px)",fontWeight:900,lineHeight:0.9,marginBottom:16,textTransform:"uppercase"}}>THE FIVE<br/><span style={{color:"#C8A84B",fontStyle:"italic"}}>PILLARS</span></h1>
+      <p style={{fontFamily:"monospace",fontSize:12,letterSpacing:"0.25em",color:"rgba(240,236,228,0.5)",marginBottom:32}}>LOYALTY. HONOR. RESPECT. DISCIPLINE. LEADERSHIP.</p>
+      <p style={{fontSize:18,lineHeight:1.75,color:"rgba(240,236,228,0.8)",marginBottom:48}}>This is not a self-help program. This is a reckoning. Five pillars. Five goals. One decision about the man you choose to be — starting right now.</p>
+      <button onClick={()=>setScreen("challenge")} style={{backgroundColor:"#C8A84B",color:"#0a0a0a",border:"none",padding:"18px 48px",fontSize:14,fontFamily:"monospace",letterSpacing:"0.2em",fontWeight:700,cursor:"pointer"}}>BEGIN THE CHALLENGE →</button>
+    </div>
+  );
+
+  if (screen === "complete") return (
+    <div style={{maxWidth:700,margin:"0 auto",padding:"80px 24px",textAlign:"center"}}>
+      <div style={{fontSize:64,marginBottom:16}}>🏆</div>
+      <h1 style={{fontSize:64,fontWeight:900,textTransform:"uppercase",marginBottom:24}}>YOU SHOWED<br/><span style={{color:"#C8A84B",fontStyle:"italic"}}>UP.</span></h1>
+      <p style={{fontSize:18,lineHeight:1.75,color:"rgba(240,236,228,0.8)"}}>Five pillars. Five goals. You defined what you stand for, you acted on it, and you proved it to yourself. That's not nothing. That's everything.</p>
+    </div>
+  );
+
+  return (
+    <div>
+      <div style={{position:"sticky",top:0,zIndex:100,display:"flex",alignItems:"center",justifyContent:"space-between",padding:"14px 24px",backgroundColor:"rgba(10,10,10,0.95)",borderBottom:"1px solid rgba(200,168,75,0.2)"}}>
+        <span style={{fontFamily:"monospace",fontSize:11,letterSpacing:"0.3em",color:"#C8A84B"}}>5 PILLARS</span>
+        <div style={{display:"flex",gap:8}}>
+          {PILLARS.map((pl,i)=>(
+            <button key={i} onClick={()=>go(i)} style={{width:32,height:32,borderRadius:"50%",border:"none",fontSize:12,fontFamily:"monospace",fontWeight:700,cursor:"pointer",backgroundColor:completed[i]?pl.color:active===i?"#fff":"rgba(255,255,255,0.15)",color:completed[i]||active===i?"#0a0a0a":"rgba(255,255,255,0.5)"}}>{i+1}</button>
+          ))}
+        </div>
+        <span style={{fontFamily:"monospace",fontSize:11,color:"rgba(240,236,228,0.4)"}}>{doneCount}/5</span>
+      </div>
+
+      <div style={{maxWidth:700,margin:"0 auto",padding:"48px 24px 100px"}}>
+        <div style={{fontFamily:"monospace",fontSize:11,letterSpacing:"0.3em",color:p.color,border:`1px solid ${p.color}`,padding:"4px 12px",display:"inline-block",marginBottom:16}}>PILLAR {p.pillar}</div>
+        <div style={{fontSize:48,marginBottom:8}}>{p.icon}</div>
+        <h2 style={{fontSize:"clamp(42px,10vw,80px)",fontWeight:900,color:p.color,textTransform:"uppercase",marginBottom:36}}>{p.name}</h2>
+
+        <div style={{border:"1px solid rgba(240,236,228,0.1)",padding:28,marginBottom:20,backgroundColor:"rgba(255,255,255,0.02)"}}>
+          <div style={{fontFamily:"monospace",fontSize:10,letterSpacing:"0.3em",color:p.color,marginBottom:14}}>DEFINITION</div>
+          <p style={{fontSize:16,lineHeight:1.8,color:"rgba(240,236,228,0.85)"}}>{p.definition}</p>
+        </div>
+
+        <div style={{borderLeft:`3px solid ${p.color}`,paddingLeft:24,marginBottom:20}}>
+          <p style={{fontSize:18,fontStyle:"italic",color:"rgba(240,236,228,0.7)"}}>"{p.quote}"</p>
+        </div>
+
+        <div style={{border:`1px solid ${p.color}`,padding:28,marginBottom:20,backgroundColor:"rgba(255,255,255,0.02)"}}>
+          <div style={{fontFamily:"monospace",fontSize:10,letterSpacing:"0.3em",color:p.color,marginBottom:14}}>THIS PILLAR'S CHALLENGE — {p.challenge.title}</div>
+          <p style={{fontSize:16,lineHeight:1.8,color:"rgba(240,236,228,0.85)"}}>{p.challenge.instruction}</p>
+        </div>
+
+        <div style={{backgroundColor:"rgba(200,168,75,0.05)",border:"1px solid rgba(200,168,75,0.2)",padding:"24px 28px",marginBottom:24}}>
+          <div style={{fontFamily:"monospace",fontSize:10,letterSpacing:"0.3em",color:"#C8A84B",marginBottom:12}}>REFLECT ON THIS</div>
+          <p style={{fontSize:16,lineHeight:1.7,color:"rgba(240,236,228,0.75)",fontStyle:"italic"}}>{p.challenge.reflection}</p>
+        </div>
+
+        <div style={{marginBottom:32}}>
+          <div style={{fontFamily:"monospace",fontSize:10,letterSpacing:"0.3em",color:"rgba(240,236,228,0.4)",marginBottom:12}}>YOUR NOTES</div>
+          <textarea value={notes[active]||""} onChange={e=>setNotes(prev=>({...prev,[active]:e.target.value}))} placeholder="Write your thoughts here..." style={{width:"100%",minHeight:120,backgroundColor:"rgba(255,255,255,0.03)",border:"1px solid rgba(240,236,228,0.12)",color:"#f0ece4",fontFamily:"Georgia,serif",fontSize:15,padding:16,resize:"vertical",outline:"none"}}/>
+        </div>
+
+        <div style={{display:"flex",flexWrap:"wrap",gap:12,marginBottom:24}}>
+          {!completed[active]
+            ? <button onClick={()=>setCompleted(prev=>({...prev,[active]:true}))} style={{backgroundColor:p.color,border:"none",padding:"16px 32px",color:"#0a0a0a",fontSize:13,fontFamily:"monospace",letterSpacing:"0.15em",fontWeight:700,cursor:"pointer"}}>✓ MARK PILLAR {p.pillar} COMPLETE</button>
+            : <div style={{fontFamily:"monospace",fontSize:13,letterSpacing:"0.15em",border:`1px solid ${p.color}`,color:p.color,padding:"14px 28px"}}>✓ PILLAR {p.pillar} COMPLETE</div>
+          }
+          {active<4&&completed[active]&&<button onClick={()=>go(active+1)} style={{backgroundColor:"transparent",border:"1px solid rgba(240,236,228,0.3)",color:"#f0ece4",padding:"16px 28px",fontSize:12,fontFamily:"monospace",letterSpacing:"0.15em",cursor:"pointer"}}>NEXT PILLAR →</button>}
+          {doneCount===5&&<button onClick={()=>setScreen("complete")} style={{backgroundColor:"#C8A84B",border:"none",color:"#0a0a0a",padding:"18px 36px",fontSize:13,fontFamily:"monospace",fontWeight:700,cursor:"pointer"}}>🏆 FINISH CHALLENGE</button>}
+        </div>
+        {active>0&&<button onClick={()=>go(active-1)} style={{background:"none",border:"none",color:"rgba(240,236,228,0.3)",fontFamily:"monospace",fontSize:11,cursor:"pointer"}}>← Back to Pillar {active}</button>}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
 </html>
